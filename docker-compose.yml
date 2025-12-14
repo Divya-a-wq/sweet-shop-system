@@ -1,0 +1,15 @@
+services:
+  db:
+    image: postgres:16
+    container_name: sweetshop_db
+    environment:
+      POSTGRES_USER: sweetshop
+      POSTGRES_PASSWORD: sweetshop
+      POSTGRES_DB: sweetshop
+    ports:
+      - "5432:5432"
+    volumes:
+      - sweetshop_pgdata:/var/lib/postgresql/data
+
+volumes:
+  sweetshop_pgdata:
